@@ -1,0 +1,131 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Barlow Condensed", sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --color-orage: #FF7900;
+  --color-orage-light: #FF9A24;
+  --color-orage-dark: #D96500;
+  --color-obsidian: #0A0A0A;
+  --color-surface: #141414;
+  --color-surface-elevated: #1A1A1A;
+  --color-surface-hover: #222222;
+  --color-border-subtle: #262626;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-canvas: #0A0A0A;
+  --bg-surface: #141414;
+  --bg-surface-elevated: #1A1A1A;
+  --border-subtle: #242424;
+  --text-primary: #FFFFFF;
+  --text-secondary: #BDBDBD;
+  --text-muted: #858585;
+  --accent: #FF7900;
+  --accent-secondary: #FF9A24;
+}
+
+html.light {
+  color-scheme: light;
+  --bg-canvas: #F5F5F5;
+  --bg-surface: #FFFFFF;
+  --bg-surface-elevated: #FAFAFA;
+  --border-subtle: #E5E5E5;
+  --text-primary: #0F0F0F;
+  --text-secondary: #404040;
+  --text-muted: #6E6E6E;
+  --accent: #E56B00;
+  --accent-secondary: #FF7900;
+}
+
+html,
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom dark scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2C2C2C;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #FF7900;
+}
+
+html.light ::-webkit-scrollbar-thumb {
+  background: #D0D0D0;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes splashPulse {
+  0%, 100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.04);
+  }
+}
+
+.animate-splash-glow {
+  animation: splashPulse 2.4s ease-in-out infinite;
+}
+
+.pb-safe {
+  padding-bottom: max(env(safe-area-inset-bottom, 0px), 8px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in,
+  .animate-splash-glow {
+    animation: none !important;
+    transition: none !important;
+  }
+}

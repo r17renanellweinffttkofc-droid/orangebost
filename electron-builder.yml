@@ -1,0 +1,31 @@
+appId: com.orageboost.desktop
+productName: ORAGE BOOST
+copyright: Copyright © 2026 ORAGE BOOST × LARANJA SENSI
+directories:
+  output: release
+  buildResources: build
+files:
+  - dist/**/*
+  - dist-electron/**/*
+  - public/assets/**/*
+  - package.json
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+  icon: build/icon.ico
+  artifactName: ORAGE-BOOST-${version}-${arch}.${ext}
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: ORAGE BOOST
+  uninstallDisplayName: ORAGE BOOST
+  artifactName: ORAGE-BOOST-Setup.exe
+portable:
+  artifactName: ORAGE-BOOST-Portable.exe

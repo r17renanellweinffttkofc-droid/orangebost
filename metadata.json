@@ -1,0 +1,6 @@
+{
+  "name": "ORAGE BOOST",
+  "description": "Plataforma multiplataforma de desempenho gamer, diagnóstico de sistema, calibração de mira e geração de sensibilidade para Windows e Android.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
